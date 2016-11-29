@@ -1,1 +1,4 @@
-Welcome to the LiveLog2 wiki!
+- [LiveLog の開発に参加するには](LiveLog-の開発に参加するには)
+  - 京大アンプラグドの後輩プログラマ向けに，LiveLog の開発に参加する方法について書いています。
+- [LiveLog の開発方針](LiveLog-の開発方針)
+  - CSS と JavaScript の扱いについて書いています。
