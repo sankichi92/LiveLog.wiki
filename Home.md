@@ -49,9 +49,16 @@ LiveLog にログインし、[Developer ページ](https://livelog.ku-unplugged.
 アプリケーション登録が完了すると、Client ID と Client Secret が発行されます。
 これで、アクセストークンを取得する準備が整いました。
 
-より詳細なアクセストークンの取得方法は、アプリケーションの種類ごとに以下のドキュメントを参照してください。
+### アクセストークンの取得
+
+LiveLog GraphQL API 用のアクセストークンを発行する場合は、認可エンドポイントまたはトークンエンドポイントの audience パラメータに `https://livelog.ku-unplugged.net/api/` を指定してください。
+また、利用可能なスコープの一覧は https://livelog.ku-unplugged.net/api/scopes で確認できます。
+
+より具体的なアクセストークンの取得方法は、アプリケーションの種類ごとに以下のドキュメントを参照してください。
 
 - [Native](https://auth0.com/docs/microsites/call-api/call-api-native-mobile-app)
 - [Single Page Application](https://auth0.com/docs/microsites/call-api/call-api-single-page-app)
 - [Regular Web Application](https://auth0.com/docs/microsites/call-api/call-api-regular-web-app)
 - [Machine to Machine Application](https://auth0.com/docs/microsites/call-api/call-api-m2m-app)
+
+参考のため、https://github.com/sankichi92/livelog-client-sample-sinatra に Authorization Code フローでアクセストークンを取得し、LiveLog GraphQL API を叩いてアルバム URL を取得するサンプルアプリを用意しました。
