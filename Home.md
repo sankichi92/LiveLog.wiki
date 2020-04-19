@@ -9,7 +9,7 @@ https://livelog.ku-unplugged.net/api/graphql
 ## GraphQL について
 
 [GraphQL](https://graphql.org/) は API のためのクエリ言語です。
-仕様は http://spec.graphql.org/ で定められており、LiveLog GraphQL API はできる限りこれに準じています。
+LiveLog GraphQL API は [GraphQL Ruby](https://graphql-ruby.org/) を使って実装されています。
 GraphQL について知るには、公式ドキュメント https://graphql.org/learn/ を参照してください。
 
 ## LiveLog GraphiQL
@@ -17,30 +17,30 @@ GraphQL について知るには、公式ドキュメント https://graphql.org/
 [GraphiQL](https://github.com/graphql/graphiql/tree/master/packages/graphiql) は GraphQL API をブラウザで試すことのできる IDE です。
 LiveLog では https://livelog.ku-unplugged.net/graphiql で LiveLog GraphQL API 用にセットアップしたものを提供しています。
 
-ただし、こちらでは public なスキーマ・データにしかアクセスできないようになっています。
+ただし、LiveLog GraphiQL では public なスキーマやデータにしかアクセスできないようになっています。
 たとえば、公開設定が「サークル内」の曲の動画・音源にアクセスするには、適切なスコープを持ったアクセストークンを使う必要があります。
 
 ## 認証
 
 LiveLog GraphQL API は [OAuth 2.0](https://openid-foundation-japan.github.io/rfc6749.ja.html) に則って保護されています。
 そのため、API を利用するには、アクセストークンを取得し、Authorization リクエストヘッダに含める必要があります。
-また、LiveLog では [Auth0](https://auth0.com/) を利用しており、アクセストークンは Auth0 でホスティングされている認可サーバーにより発行されます。
+また、LiveLog では [Auth0](https://auth0.com/) を利用しており、アクセストークンは Auth0 の認可サーバーにより発行されます。
 
 ### Auth0 について
 
-[Auth0](https://auth0.com/) は、IDaaS と呼ばれるもののひとつで、認証認可など Web 上の Identity にまつわる機能を Web サービスとして提供しています。
+[Auth0](https://auth0.com/) は、IDaaS と呼ばれるもののひとつで、認証認可など Identity にまつわる機能を Web サービスとして提供しています。
 LiveLog ユーザーのメールアドレス・パスワードといった Identity 情報は Auth0 で管理されています。
 
 LiveLog で利用してる Auth0 テナントのドメインは patient-bar-7812.auth0.com です。
-Auth0 は OAuth 2.0 の拡張である [OpenID Connect](http://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html) にも準拠しており、サポートされている機能を https://patient-bar-7812.auth0.com/.well-known/openid-configuration から確認できます。
+Auth0 は OAuth 2.0 の拡張である [OpenID Connect](http://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html) にも準拠しており、トークン取得に必要な情報は https://patient-bar-7812.auth0.com/.well-known/openid-configuration で確認できます。
 
-### セットアップ
+### クライアント登録
 
 はじめに、LiveLog に開発者登録します。
 LiveLog にログインし、[Developer ページ](https://livelog.ku-unplugged.net/clients) の「GitHub アカウントと連携して開発者登録する」ボタンを押します。
 
 次に、LiveLog にクライアントアプリケーションを登録します。
-[Developer ページ](https://livelog.ku-unplugged.net/clients) の「[アプリケーションを登録する](https://livelog.ku-unplugged.net/clients/new)」ボタンを押します。
+Developer ページの「[アプリケーションを登録する](https://livelog.ku-unplugged.net/clients/new)」ボタンを押します。
 
 フォームの「名前」にアプリケーション名を入力、適切な「アプリケーションの種類」を選択し、登録します。
 アプリケーションの種類の詳細については https://auth0.com/docs/getting-started/set-up-app を参照してください。
@@ -61,4 +61,4 @@ LiveLog GraphQL API 用のアクセストークンを発行する場合は、認
 - [Regular Web Application](https://auth0.com/docs/microsites/call-api/call-api-regular-web-app)
 - [Machine to Machine Application](https://auth0.com/docs/microsites/call-api/call-api-m2m-app)
 
-参考のため、https://github.com/sankichi92/livelog-client-sample-sinatra に Authorization Code フローでアクセストークンを取得し、LiveLog GraphQL API を叩いてアルバム URL を取得するサンプルアプリを用意しました。
+参考までに、https://github.com/sankichi92/livelog-client-sample-sinatra に Authorization Code フローでアクセストークンを取得し、LiveLog GraphQL API を叩いてアルバム URL を取得するサンプルアプリがあります。
