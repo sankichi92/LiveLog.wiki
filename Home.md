@@ -17,9 +17,6 @@ GraphQL について知るには、公式ドキュメント https://graphql.org/
 [GraphiQL](https://github.com/graphql/graphiql/tree/master/packages/graphiql) は GraphQL API をブラウザで試すことのできる IDE です。
 LiveLog では https://livelog.ku-unplugged.net/graphiql で LiveLog GraphQL API 用にセットアップしたものを提供しています。
 
-ただし、LiveLog GraphiQL では public なスキーマやデータにしかアクセスできないようになっています。
-たとえば、公開設定が「サークル内」の曲の動画・音源にアクセスするには、適切なスコープを持ったアクセストークンを使う必要があります。
-
 ## 認証
 
 LiveLog GraphQL API は [OAuth 2.0](https://openid-foundation-japan.github.io/rfc6749.ja.html) に則って保護されています。
