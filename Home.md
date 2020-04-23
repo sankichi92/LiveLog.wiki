@@ -1,6 +1,7 @@
 # LiveLog GraphQL API
 
-このページでは、LiveLog GraphQL API について説明します。
+**LiveLog GraphQL API は未完成です**。
+バグ報告や機能リクエスト、質問、フィードバックは [GitHub Issues](https://github.com/sankichi92/LiveLog/issues/new)・[Slack](https://livelog.ku-unplugged.net/slack)・[Twitter](https://twitter.com/ku_livelog) のいずれでも受け付けているので、気軽にお声掛けください。
 
 ## エンドポイント
 
