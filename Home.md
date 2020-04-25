@@ -35,10 +35,10 @@ Auth0 は OAuth 2.0 の拡張である [OpenID Connect](http://openid-foundation
 ### クライアント登録
 
 はじめに、LiveLog に開発者登録します。
-LiveLog にログインし、[Developer ページ](https://livelog.ku-unplugged.net/clients) の「GitHub アカウントと連携して開発者登録する」ボタンを押します。
+LiveLog にログインし、[開発者設定](https://livelog.ku-unplugged.net/settings/developer) の「GitHub アカウントと連携して開発者登録する」ボタンを押します。
 
 次に、LiveLog にクライアントアプリケーションを登録します。
-Developer ページの「[アプリケーションを登録する](https://livelog.ku-unplugged.net/clients/new)」ボタンを押します。
+開発者設定の「[アプリケーションを登録する](https://livelog.ku-unplugged.net/clients/new)」ボタンを押します。
 
 フォームの「名前」にアプリケーション名を入力、適切な「アプリケーションの種類」を選択し、登録します。
 アプリケーションの種類の詳細については https://auth0.com/docs/getting-started/set-up-app を参照してください。
